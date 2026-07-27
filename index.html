@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Emotion Recognition AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎤 Voice Emotion Recognition AI</h1>
+
+        <p class="status" id="status">🟢 Ready</p>
+
+        <button onclick="startRecording()">🎙️ Record Voice</button>
+
+        <h2>Predicted Emotion</h2>
+
+        <div class="emotion" id="emotion">
+            Waiting...
+        </div>
+
+        <p>Developed by <b>Shaik Nayab Rasool</b></p>
+
+    </div>
+
+    <script>
+        async function startRecording() {
+
+            document.getElementById("status").innerHTML = "🎙️ Recording...";
+            document.getElementById("emotion").innerHTML = "Please speak...";
+
+            try {
+
+                const response = await fetch("/predict");
+
+                const data = await response.json();
+
+                document.getElementById("emotion").innerHTML =
+                    "😊 " + data.emotion;
+
+                document.getElementById("status").innerHTML =
+                    "✅ Completed";
+
+            } catch (error) {
+
+                document.getElementById("status").innerHTML =
+                    "❌ Error";
+
+                document.getElementById("emotion").innerHTML =
+                    "Prediction Failed";
+
+            }
+
+        }
+    </script>
+
+</body>
+
+</html>
