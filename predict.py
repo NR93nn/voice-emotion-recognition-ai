@@ -6,13 +6,15 @@ import soundfile as sf
 import os
 
 # Load trained model
-with open("../emotion_model.pkl", "rb") as f:
+with open("emotion_model.pkl", "rb") as f:
     model = pickle.load(f)
+
 
 def predict_emotion():
 
     duration = 5
     sample_rate = 22050
+    filename = "test.wav"
 
     print("Speak now...")
 
@@ -25,11 +27,11 @@ def predict_emotion():
 
     sd.wait()
 
-    sf.write("test.wav", audio, sample_rate)
+    sf.write(filename, audio, sample_rate)
 
     print("Recording completed!")
 
-    audio, sr = librosa.load("test.wav", sr=None)
+    audio, sr = librosa.load(filename, sr=None)
 
     mfcc = librosa.feature.mfcc(
         y=audio,
@@ -46,7 +48,9 @@ def predict_emotion():
 
     print("Predicted Emotion:", emotion)
 
-    os.remove("test.wav")
+    # Delete temporary audio file
+    if os.path.exists(filename):
+        os.remove(filename)
 
     return emotion
 
